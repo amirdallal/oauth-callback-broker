@@ -236,10 +236,11 @@ The tests are the proof: `npx vitest run` runs the protocol, both providers' sig
 through a made-up third provider, and the broker and example site end to end. Removing the provider check from the
 state verification turns three of them red.
 
-It has also been run once against the real Stripe, in a Stripe sandbox, on 29 December 2026: a test account connected
-through a deployed broker, Stripe delivered the event for its disconnection, the example site received it, and the
-broker's account map no longer held the account. **It has not been run against a live Stripe account, or against Square
-at all.**
+It has also been run once against each provider's sandbox, through a deployed broker. Stripe, on 29 December 2026: a test
+account connected, Stripe delivered the event for its disconnection, the example site received it, and the broker's account
+map no longer held the account. Square, on 30 December 2026: a sandbox seller connected, two `location.updated` events and
+the `oauth.authorization.revoked` event reached the example site, and the account map no longer held the seller. **It has not
+been run against a live Stripe or Square account.**
 
 ## Contributing, security, licence, citation
 
