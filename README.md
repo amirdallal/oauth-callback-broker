@@ -253,6 +253,7 @@ been run against a live Stripe or Square account.**
 
 Part of [Amir Dallal's open-source work](https://github.com/amirdallal) ·
 [checked-skills](https://github.com/amirdallal/checked-skills) ·
+[chipcall](https://github.com/amirdallal/chipcall) ·
 [scar-checks](https://github.com/amirdallal/scar-checks) ·
 [takeout-receipt](https://github.com/amirdallal/takeout-receipt) ·
 [webmcp-parity](https://github.com/amirdallal/webmcp-parity) ·
