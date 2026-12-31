@@ -1,0 +1,6 @@
+{"name": "oauth-callback-broker",
+ "tagline": "One callback address for every site you run.",
+ "subline": "Holds no provider app secret. Never an open redirect.",
+ "before": {"title": "One app, many sites", "lines": ["Square allows one redirect URL", "New site, new dashboard setup", "Moving a site means re-setup"]},
+ "tool": {"title": "It routes each one", "lines": ["Receives every callback", "Checks the signed state", "Forwards to the right site"]},
+ "after": {"title": "Each site connects", "lines": ["Connections and events arrive", "A move is one setting change", "Add a provider as a module"]}}

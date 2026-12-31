@@ -1,0 +1,56 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # Public repos never use self-hosted runners.
+    runs-on: ubuntu-latest
+    # A real Redis, so the account map's Lua scripts run (tests/redis.test.ts; skipped without REDIS_URL).
+    services:
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 2s
+          --health-timeout 2s
+          --health-retries 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      # PNGs are rendered and committed at the publish gate, which runs readme_check.py --publish. Everyday CI
+      # never renders or compares them.
+      - name: README follows the standard
+        run: python scripts/readme_check.py
+
+      # The private blocklist never lives in a public repo: names and hosts are scanned by scrub export before
+      # every publish. In public CI, scrub checks for secrets only.
+      - name: No secrets in the tree
+        run: PYTHONDONTWRITEBYTECODE=1 python scripts/scrub.py check . --secrets-only
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+
+      # project tests
+      - name: Project tests
+        run: npm ci && npx vitest run
+        env:
+          REDIS_URL: redis://localhost:6379
+
+      - name: Typecheck
+        run: npx tsc --noEmit

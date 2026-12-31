@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: oauth-callback-broker
+abstract: "One OAuth redirect URL and one webhook URL for every site you run on the same provider app, routed to the right site."
+authors:
+  - given-names: Amir
+    family-names: Dallal
+repository-code: "https://github.com/amirdallal/oauth-callback-broker"
+license: Apache-2.0

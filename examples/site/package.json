@@ -1,0 +1,7 @@
+{
+  "name": "oauth-callback-broker-example-site",
+  "private": true,
+  "type": "module",
+  "description": "The smallest site side of oauth-callback-broker: no dependencies. Run: node server.ts (Node 22.18+).",
+  "scripts": { "start": "node server.ts" }
+}

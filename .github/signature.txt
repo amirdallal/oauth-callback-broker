@@ -1,0 +1,21 @@
+oauth-callback-broker  ·  One callback address for every site you run.
+
+╭─ WITHOUT IT ──────────────────────╮
+│ ✗ Square allows one redirect URL  │
+│ ✗ New site, new dashboard setup   │
+│ ✗ Moving a site means re-setup    │
+╰───────────────────────────────────╯
+                  │
+                  ▼
+╭─ IT ROUTES EACH ONE ──────────────╮
+│ • Receives every callback         │
+│ • Checks the signed state         │
+│ • Forwards to the right site      │
+╰───────────────────────────────────╯
+                  │
+                  ▼
+╭─ WITH IT ─────────────────────────╮
+│ ✓ Connections and events arrive   │
+│ ✓ A move is one setting change    │
+│ ✓ Add a provider as a module      │
+╰───────────────────────────────────╯
